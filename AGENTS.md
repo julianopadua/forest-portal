@@ -9,11 +9,13 @@ This repository is the public web portal. Catalog YAML and dataset manifests are
 - Download links must use the official `source_url`. Legacy `public_url` is normalized to `source_url` in `src/lib/openData/fetch.ts`.
 - A catalog entry can be listed before its manifest is published. Dataset pages must still render catalog metadata and the official source link instead of returning HTTP 500.
 
-## Commit messages
+## Commits and pull requests
 
-Use a lowercase prefix, a colon, a space, and a short English phrase. Prefer `docs:` over `doc:`. Do not use uppercase letters in the commit message.
+Commit messages, pull request titles, and merge commit messages are lowercase.
 
-Examples: `dev: short phrase`, `docs: short phrase`, `merge: short phrase`.
+Form: `dev: short phrase`, `docs: short phrase`, or `merge: short phrase`. Prefer `docs:` over `doc:`.
+
+No uppercase letters. Do not append a pull request number such as `(#3)`.
 
 ## Checks
 
