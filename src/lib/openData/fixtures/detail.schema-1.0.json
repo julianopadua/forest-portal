@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "inpe_bdqueimadas_focos",
+  "generated_at": "2026-12-29T03:00:00Z",
+  "generation_status": "success",
+  "warnings": [],
+  "dictionary": {
+    "source_url": "https://example.test/dictionary.pdf",
+    "filename": "dictionary.pdf",
+    "status": "ok"
+  },
+  "files": [
+    {
+      "filename": "focos_br_ref_2025.zip",
+      "source_url": "https://example.test/focos_br_ref_2025.zip",
+      "period": "2025",
+      "file_type": "zip",
+      "content_type": "application/zip",
+      "size_bytes": 123,
+      "download_status": "ok",
+      "shape": { "kind": "archive", "member_count": 1 },
+      "tables": [
+        {
+          "name": "focos_br_ref_2025.csv",
+          "row_count": 136393,
+          "column_count": 2,
+          "columns": [
+            {
+              "name": "lat",
+              "inferred_type": "number",
+              "meaning": "Latitude of the fire focus.",
+              "meaning_source": "official_dictionary",
+              "meaning_confidence": "high",
+              "dictionary_url": "https://example.test/dictionary.pdf"
+            },
+            {
+              "name": "lon",
+              "inferred_type": "number",
+              "meaning": "Longitude of the fire focus.",
+              "meaning_source": "official_dictionary",
+              "meaning_confidence": "high",
+              "dictionary_url": "https://example.test/dictionary.pdf"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "undownloadable_files": []
+}

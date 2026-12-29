@@ -3,11 +3,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { DatasetDetailPanel } from "@/components/open-data/DatasetDetailPanel";
 import { DownloadAllButton } from "@/components/open-data/DownloadAllButton";
 import { dictionaries, type Locale } from "@/i18n/dictionaries";
 import { localeToBcp47 } from "@/i18n/localeTag";
 import { getOpenDataDatasets } from "@/lib/openData/catalog";
+import { detailPathFromManifestPath } from "@/lib/openData/detailPath";
 import { tryFetchOpenDataManifest } from "@/lib/openData/fetch";
+import { getPublicObjectUrl } from "@/lib/openData/publicUrls";
 import type { OpenDataItem } from "@/lib/openData/types";
 import { openDataTaxonomyLabel } from "@/lib/openData/openDataTaxonomyEn";
 
@@ -101,6 +104,7 @@ export default async function OpenDataDatasetPage({
 
   const manifest = await tryFetchOpenDataManifest(ds.manifest_path);
   const scanIso = manifest?.generated_at || ds.generated_at;
+  const detailUrl = getPublicObjectUrl(detailPathFromManifestPath(ds.manifest_path));
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-10">
@@ -232,6 +236,8 @@ export default async function OpenDataDatasetPage({
         </ul>
       </section>
       )}
+
+      <DatasetDetailPanel datasetId={ds.id} detailUrl={detailUrl} />
     </main>
   );
 }
