@@ -7,9 +7,9 @@ import { DownloadAllButton } from "@/components/open-data/DownloadAllButton";
 import { dictionaries, type Locale } from "@/i18n/dictionaries";
 import { localeToBcp47 } from "@/i18n/localeTag";
 import { getOpenDataDatasets } from "@/lib/openData/catalog";
-import type { OpenDataItem, OpenDataManifest } from "@/lib/openData/types";
+import { tryFetchOpenDataManifest } from "@/lib/openData/fetch";
+import type { OpenDataItem } from "@/lib/openData/types";
 import { openDataTaxonomyLabel } from "@/lib/openData/openDataTaxonomyEn";
-import { fetchJsonFromStorage } from "@/lib/storageFetch";
 
 const DEFAULT_LOCALE: Locale = "pt";
 
@@ -99,9 +99,8 @@ export default async function OpenDataDatasetPage({
 
   if (!ds) notFound();
 
-  const manifest = await fetchJsonFromStorage<OpenDataManifest>(ds.manifest_path, {
-    label: `manifest:${ds.id}`,
-  });
+  const manifest = await tryFetchOpenDataManifest(ds.manifest_path);
+  const scanIso = manifest?.generated_at || ds.generated_at;
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-10">
@@ -126,18 +125,22 @@ export default async function OpenDataDatasetPage({
             <p className="mt-3 max-w-2xl text-base text-[color:var(--muted)] leading-relaxed">{ds.description}</p>
           </div>
 
-          <div className="shrink-0 pt-2">
-            <DownloadAllButton urls={manifest.items.map(it => ({ url: it.source_url, name: it.filename }))} />
-          </div>
+          {manifest && (
+            <div className="shrink-0 pt-2">
+              <DownloadAllButton urls={manifest.items.map(it => ({ url: it.source_url, name: it.filename }))} />
+            </div>
+          )}
         </div>
 
         <div className="mt-8 flex flex-wrap items-center gap-y-3 gap-x-8 text-[11px] font-bold text-[color:var(--muted)] uppercase tracking-wider border-t border-[color:var(--border)] pt-6">
-          <div className="flex items-center gap-2">
-            <span className="opacity-50">{d.scanLabel}</span>
-            <span className="text-[color:var(--foreground)]">
-              {new Date(manifest.generated_at).toLocaleDateString(bcp47)}
-            </span>
-          </div>
+          {scanIso && (
+            <div className="flex items-center gap-2">
+              <span className="opacity-50">{d.scanLabel}</span>
+              <span className="text-[color:var(--foreground)]">
+                {new Date(scanIso).toLocaleDateString(bcp47)}
+              </span>
+            </div>
+          )}
 
           <a 
             href={ds.source_url} 
@@ -148,7 +151,7 @@ export default async function OpenDataDatasetPage({
             {d.officialSourceWithName.replace("{source}", ds.source_title)}
           </a>
 
-          {manifest.meta?.metadata_file?.filename && manifest.meta?.metadata_file?.source_url && (
+          {manifest?.meta?.metadata_file?.filename && manifest?.meta?.metadata_file?.source_url && (
             <a
               href={manifest.meta.metadata_file.source_url}
               target="_blank"
@@ -159,7 +162,7 @@ export default async function OpenDataDatasetPage({
             </a>
           )}
 
-          {manifest.meta?.release?.last_release_iso && (
+          {manifest?.meta?.release?.last_release_iso && (
             <div className="flex items-center gap-2 text-[color:var(--success)]">
               <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse" />
               {d.lastRelease}{" "}
@@ -169,6 +172,11 @@ export default async function OpenDataDatasetPage({
         </div>
       </header>
 
+      {!manifest ? (
+        <section className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] px-6 py-5 text-sm text-[color:var(--muted)] shadow-sm">
+          {d.manifestUnavailable}
+        </section>
+      ) : (
       <section className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] shadow-sm overflow-hidden">
         <div className="grid grid-cols-12 bg-[color:var(--surface-2)] px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-[color:var(--muted)] border-b border-[color:var(--border)]">
           <div className="col-span-3">{d.colPeriod}</div>
@@ -223,6 +231,7 @@ export default async function OpenDataDatasetPage({
             ))}
         </ul>
       </section>
+      )}
     </main>
   );
 }
