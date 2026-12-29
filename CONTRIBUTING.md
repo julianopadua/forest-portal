@@ -61,11 +61,13 @@ Before opening a pull request:
 
 Do not hardcode catalog data in the portal. The public catalog is loaded from published metadata, and API contract changes should be explicit and reviewed carefully.
 
-## Commit messages
+## Commits and pull requests
 
-Use a lowercase prefix, a colon, a space, and a short English phrase. Prefer `docs:` over `doc:`. Do not use uppercase letters in the commit message.
+Commit messages, pull request titles, and merge commit messages are lowercase.
 
-Examples: `dev: short phrase`, `docs: short phrase`, `merge: short phrase`.
+Form: `dev: short phrase`, `docs: short phrase`, or `merge: short phrase`. Prefer `docs:` over `doc:`.
+
+No uppercase letters. Do not append a pull request number such as `(#3)`.
 
 ## Validation before submitting
 
