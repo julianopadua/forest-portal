@@ -109,3 +109,91 @@ export type OpenDataManifest = {
   items: OpenDataItem[];
   meta: OpenDataMeta;
 };
+
+/** Status de geracao de um detail.json (schema 1.0). */
+export type OpenDataDetailGenerationStatus =
+  | "success"
+  | "success_partial_fallback"
+  | "failed";
+
+export type OpenDataDetailDownloadStatus =
+  | "ok"
+  | "failed"
+  | "skipped"
+  | "unreachable_from_vm";
+
+export type OpenDataDetailMeaningSource =
+  | "official_dictionary"
+  | "inferred"
+  | "unknown";
+
+export type OpenDataDetailMeaningConfidence = "high" | "medium" | "low";
+
+export type OpenDataDetailShapeKind =
+  | "table"
+  | "archive"
+  | "workbook"
+  | "geospatial"
+  | "document"
+  | "other";
+
+export type OpenDataDetailDictionary = {
+  source_url?: string | null;
+  filename?: string | null;
+  status?: string | null;
+};
+
+export type OpenDataDetailShape = {
+  kind: OpenDataDetailShapeKind;
+  row_count?: number | null;
+  column_count?: number | null;
+  member_count?: number | null;
+  sheet_count?: number | null;
+};
+
+export type OpenDataDetailColumn = {
+  name: string;
+  inferred_type?: string | null;
+  meaning?: string | null;
+  meaning_source?: OpenDataDetailMeaningSource | null;
+  meaning_confidence?: OpenDataDetailMeaningConfidence | null;
+  dictionary_url?: string | null;
+};
+
+export type OpenDataDetailTable = {
+  name: string;
+  row_count?: number | null;
+  column_count?: number | null;
+  columns: OpenDataDetailColumn[];
+};
+
+export type OpenDataDetailFile = {
+  filename: string;
+  source_url: string;
+  period?: string | null;
+  file_type?: string | null;
+  content_type?: string | null;
+  size_bytes?: number | null;
+  download_status: OpenDataDetailDownloadStatus;
+  shape?: OpenDataDetailShape | null;
+  tables?: OpenDataDetailTable[];
+};
+
+export type OpenDataDetailUndownloadableFile = {
+  source_url: string;
+  filename?: string | null;
+  reason?: string | null;
+  vm_tls_failure?: boolean;
+};
+
+/** Estrutura do arquivo detail.json gerado pelo pipeline (schema 1.0). */
+export type OpenDataDetail = {
+  schema_version: "1.0" | string;
+  dataset_id: string;
+  generated_at: string;
+  generation_status: OpenDataDetailGenerationStatus;
+  warnings: string[];
+  dictionary?: OpenDataDetailDictionary | null;
+  files: OpenDataDetailFile[];
+  undownloadable_files: OpenDataDetailUndownloadableFile[];
+};

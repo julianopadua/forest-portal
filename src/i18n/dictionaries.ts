@@ -219,6 +219,33 @@ export type Dict = {
       colFile: string;
       colSize: string;
       manifestUnavailable: string;
+      detail: {
+        open: string;
+        hide: string;
+        loading: string;
+        unavailable: string;
+        generationFailed: string;
+        noFiles: string;
+        fileType: string;
+        shapeTable: string;
+        shapeArchive: string;
+        shapeWorkbook: string;
+        shapeGeospatial: string;
+        shapeDocument: string;
+        shapeOther: string;
+        rows: string;
+        columns: string;
+        members: string;
+        sheets: string;
+        columnName: string;
+        columnType: string;
+        columnMeaning: string;
+        meaningOfficial: string;
+        meaningInferred: string;
+        meaningUnknown: string;
+        noMeaning: string;
+        undownloadable: string;
+      };
     };
   };
 
@@ -567,6 +594,33 @@ export const dictionaries: Record<Locale, Dict> = {
         colSize: "Tamanho",
         manifestUnavailable:
           "A lista de arquivos deste dataset ainda não está publicada. Use a fonte oficial enquanto o manifesto não estiver disponível.",
+        detail: {
+          open: "Informações detalhadas",
+          hide: "Ocultar informações detalhadas",
+          loading: "Carregando informações detalhadas…",
+          unavailable: "Informações detalhadas indisponíveis para este dataset.",
+          generationFailed: "Não foi possível gerar o detalhamento deste dataset.",
+          noFiles: "Nenhum arquivo detalhado foi publicado.",
+          fileType: "Tipo",
+          shapeTable: "Tabela",
+          shapeArchive: "Arquivo compactado",
+          shapeWorkbook: "Planilha",
+          shapeGeospatial: "Geoespacial",
+          shapeDocument: "Documento",
+          shapeOther: "Outro",
+          rows: "linhas",
+          columns: "colunas",
+          members: "itens",
+          sheets: "abas",
+          columnName: "Coluna",
+          columnType: "Tipo",
+          columnMeaning: "Significado",
+          meaningOfficial: "Dicionário oficial",
+          meaningInferred: "Inferido",
+          meaningUnknown: "Desconhecido",
+          noMeaning: "Sem descrição publicada.",
+          undownloadable: "Arquivos não obtidos",
+        },
       },
     },
 
@@ -917,6 +971,33 @@ export const dictionaries: Record<Locale, Dict> = {
         colSize: "Size",
         manifestUnavailable:
           "The file list for this dataset is not published yet. Use the official source until the manifest is available.",
+        detail: {
+          open: "Detailed information",
+          hide: "Hide detailed information",
+          loading: "Loading detailed information…",
+          unavailable: "Detailed information is unavailable for this dataset.",
+          generationFailed: "Detail metadata could not be generated for this dataset.",
+          noFiles: "No detailed files were published.",
+          fileType: "Type",
+          shapeTable: "Table",
+          shapeArchive: "Archive",
+          shapeWorkbook: "Workbook",
+          shapeGeospatial: "Geospatial",
+          shapeDocument: "Document",
+          shapeOther: "Other",
+          rows: "rows",
+          columns: "columns",
+          members: "members",
+          sheets: "sheets",
+          columnName: "Column",
+          columnType: "Type",
+          columnMeaning: "Meaning",
+          meaningOfficial: "Official dictionary",
+          meaningInferred: "Inferred",
+          meaningUnknown: "Unknown",
+          noMeaning: "No published description.",
+          undownloadable: "Files not retrieved",
+        },
       },
     },
 
