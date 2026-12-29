@@ -218,6 +218,7 @@ export type Dict = {
       colPeriod: string;
       colFile: string;
       colSize: string;
+      manifestUnavailable: string;
     };
   };
 
@@ -564,6 +565,8 @@ export const dictionaries: Record<Locale, Dict> = {
         colPeriod: "Referência",
         colFile: "Arquivo",
         colSize: "Tamanho",
+        manifestUnavailable:
+          "A lista de arquivos deste dataset ainda não está publicada. Use a fonte oficial enquanto o manifesto não estiver disponível.",
       },
     },
 
@@ -912,6 +915,8 @@ export const dictionaries: Record<Locale, Dict> = {
         colPeriod: "Period",
         colFile: "File",
         colSize: "Size",
+        manifestUnavailable:
+          "The file list for this dataset is not published yet. Use the official source until the manifest is available.",
       },
     },
 
